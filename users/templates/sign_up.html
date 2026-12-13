@@ -1,0 +1,112 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d54">
+    <title>{% trans "Create Account" %} | {% trans "Fuel Management" %}</title>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell auth-shell--signup">
+        <aside class="auth-brand">
+            <a class="brand-mark" href="{% url 'sign_in' %}">
+                <span class="brand-icon"><i class="fas fa-gas-pump" aria-hidden="true"></i></span>
+                <span>{% trans "Fuel Management" %}</span>
+            </a>
+
+            <div class="brand-copy">
+                <p class="brand-eyebrow">{% trans "Get started" %}</p>
+                <h1>{% trans "Your vehicle. Your fuel. All in one place." %}</h1>
+                <p>{% trans "Create an account and register your vehicle to start using your personal fuel dashboard." %}</p>
+                <ul class="brand-points">
+                    <li><i class="fas fa-id-card" aria-hidden="true"></i> {% trans "Keep vehicle details together" %}</li>
+                    <li><i class="fas fa-gas-pump" aria-hidden="true"></i> {% trans "Check your daily fuel balance" %}</li>
+                    <li><i class="fas fa-history" aria-hidden="true"></i> {% trans "Review your fuel history" %}</li>
+                </ul>
+            </div>
+
+            <div class="brand-foot">© 2026 {% trans "Fuel Management System" %}</div>
+        </aside>
+
+        <section class="auth-panel auth-panel--signup" aria-labelledby="signup-title">
+            <div class="panel-top">
+                {% include "partials/language_switcher.html" %}
+                <span class="secure-badge"><i class="fas fa-user-shield" aria-hidden="true"></i> {% trans "Quick registration" %}</span>
+            </div>
+
+            <header class="auth-heading">
+                <p class="panel-eyebrow">{% trans "Create your account" %}</p>
+                <h2 id="signup-title">{% trans "Register your vehicle" %}</h2>
+                <p>{% trans "Fill in your account and vehicle information below." %}</p>
+            </header>
+
+            <form method="post" action="{% url 'sign_up' %}" class="auth-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="auth-form-grid">
+                    <div class="auth-field">
+                        {{ form.username.label_tag }}
+                        {{ form.username }}
+                        {{ form.username.errors }}
+                        {% if form.username.help_text %}<span class="helptext">{{ form.username.help_text }}</span>{% endif %}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.password1.label_tag }}
+                        {{ form.password1 }}
+                        {{ form.password1.errors }}
+                        {% if form.password1.help_text %}<span class="helptext">{{ form.password1.help_text }}</span>{% endif %}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.password2.label_tag }}
+                        {{ form.password2 }}
+                        {{ form.password2.errors }}
+                        {% if form.password2.help_text %}<span class="helptext">{{ form.password2.help_text }}</span>{% endif %}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.owner_name.label_tag }}
+                        {{ form.owner_name }}
+                        {{ form.owner_name.errors }}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.phone_number.label_tag }}
+                        {{ form.phone_number }}
+                        {{ form.phone_number.errors }}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.license_plate.label_tag }}
+                        {{ form.license_plate }}
+                        {{ form.license_plate.errors }}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.profile_pic.label_tag }}
+                        {{ form.profile_pic }}
+                        {{ form.profile_pic.errors }}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.vehicle_type.label_tag }}
+                        {{ form.vehicle_type }}
+                        {{ form.vehicle_type.errors }}
+                    </div>
+                    <div class="auth-field">
+                        {{ form.fuel_type.label_tag }}
+                        {{ form.fuel_type }}
+                        {{ form.fuel_type.errors }}
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">
+                    <i class="fas fa-car-side" aria-hidden="true"></i>
+                    {% trans "Create Account" %}
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                {% trans "Already registered?" %}
+                <a class="auth-link" href="{% url 'sign_in' %}">{% trans "Sign in" %}</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

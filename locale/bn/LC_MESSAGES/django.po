@@ -1,0 +1,635 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Fuel Management System\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 14:10+0600\n"
+"PO-Revision-Date: 2026-12-13 13:40+0600\n"
+"Last-Translator: Fuel Management System\n"
+"Language-Team: Bengali\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\fuel\forms.py:12 .\fuel\forms.py:41 .\fuel\templates\pump_list.html:154
+msgid "Available stock (liters)"
+msgstr "মজুত জ্বালানি (লিটার)"
+
+#: .\fuel\forms.py:19 .\fuel\templates\pump_list.html:78
+msgid "Pump name"
+msgstr "পাম্পের নাম"
+
+#: .\fuel\forms.py:20 .\fuel\templates\pump_list.html:84
+msgid "Location"
+msgstr "অবস্থান"
+
+#: .\fuel\forms.py:21
+msgid "License number (if known)"
+msgstr "লাইসেন্স নম্বর (জানা থাকলে)"
+
+#: .\fuel\forms.py:26 .\fuel\templates\dashboard.html:110
+#: .\users\templates\user_dashboard.html:113
+msgid "License plate"
+msgstr "গাড়ির রেজিস্ট্রেশন নম্বর"
+
+#: .\fuel\forms.py:27 .\fuel\templates\dashboard.html:17
+#: .\fuel\templates\fuel_history.html:33
+msgid "Pump"
+msgstr "পাম্প"
+
+#: .\fuel\forms.py:32 .\fuel\templates\dashboard.html:175
+msgid "Fuel amount (liters)"
+msgstr "জ্বালানির পরিমাণ (লিটার)"
+
+#: .\fuel\models.py:16 .\users\forms.py:17
+msgid "Bike"
+msgstr "মোটরসাইকেল"
+
+#: .\fuel\models.py:17 .\users\forms.py:18
+msgid "Car"
+msgstr "গাড়ি"
+
+#: .\fuel\models.py:18 .\users\forms.py:19
+msgid "Truck"
+msgstr "ট্রাক"
+
+#: .\fuel\models.py:19 .\users\forms.py:20
+msgid "Bus"
+msgstr "বাস"
+
+#: .\fuel\models.py:24 .\users\forms.py:25
+msgid "Petrol"
+msgstr "পেট্রোল"
+
+#: .\fuel\models.py:25 .\users\forms.py:26
+msgid "Octane"
+msgstr "অকটেন"
+
+#: .\fuel\models.py:26 .\users\forms.py:27
+msgid "Diesel"
+msgstr "ডিজেল"
+
+#: .\fuel\models.py:27 .\users\forms.py:28
+msgid "CNG"
+msgstr "সিএনজি"
+
+#: .\fuel\templates\add_form.html:7
+msgid "Add pump"
+msgstr "পাম্প যোগ করুন"
+
+#: .\fuel\templates\add_form.html:7 .\fuel\templates\dashboard.html:7
+#: .\fuel\templates\fuel_history.html:7 .\fuel\templates\pump_list.html:7
+#: .\users\templates\sign_in.html:8 .\users\templates\sign_in.html:17
+#: .\users\templates\sign_up.html:8 .\users\templates\sign_up.html:17
+#: .\users\templates\user_dashboard.html:7
+msgid "Fuel Management"
+msgstr "জ্বালানি ব্যবস্থাপনা"
+
+#: .\fuel\templates\add_form.html:54 .\fuel\templates\pump_list.html:20
+#: .\users\templates\sign_in.html:31 .\users\templates\sign_up.html:31
+msgid "Fuel Management System"
+msgstr "জ্বালানি ব্যবস্থাপনা সিস্টেম"
+
+#: .\fuel\templates\add_form.html:58 .\fuel\templates\pump_list.html:25
+#: .\fuel\templates\pump_list.html:28
+msgid "Home"
+msgstr "হোম"
+
+#: .\fuel\templates\add_form.html:59 .\fuel\templates\pump_list.html:7
+msgid "Pump list"
+msgstr "পাম্পের তালিকা"
+
+#: .\fuel\templates\add_form.html:70
+msgid "Register new pump"
+msgstr "নতুন পাম্প নিবন্ধন করুন"
+
+#: .\fuel\templates\add_form.html:71
+msgid "Add a fuel pump; stock can be updated later."
+msgstr "পাম্প যোগ করুন; স্টক পরে আপডেট করা যাবে।"
+
+#: .\fuel\templates\add_form.html:76
+msgid "Back to list"
+msgstr "তালিকায় ফিরুন"
+
+#: .\fuel\templates\add_form.html:91
+msgid "Save pump details"
+msgstr "পাম্পের তথ্য সংরক্ষণ করুন"
+
+#: .\fuel\templates\dashboard.html:7
+msgid "Fuel station POS"
+msgstr "পাম্পের জ্বালানি বিক্রয় ডেস্ক"
+
+#: .\fuel\templates\dashboard.html:17
+msgid "Admin"
+msgstr "প্রশাসক"
+
+#: .\fuel\templates\dashboard.html:22
+msgid "Today's total"
+msgstr "আজকের মোট"
+
+#: .\fuel\templates\dashboard.html:27 .\users\templates\user_dashboard.html:33
+msgid "Logout"
+msgstr "লগআউট"
+
+#: .\fuel\templates\dashboard.html:40
+msgid "Scan or search vehicle"
+msgstr "গাড়ি স্ক্যান করুন বা খুঁজুন"
+
+#: .\fuel\templates\dashboard.html:41
+msgid "Enter a license plate to check the fuel quota."
+msgstr "জ্বালানির কোটা দেখতে গাড়ির রেজিস্ট্রেশন নম্বর লিখুন।"
+
+#: .\fuel\templates\dashboard.html:47
+msgid "Enter vehicle license plate"
+msgstr "গাড়ির রেজিস্ট্রেশন নম্বর লিখুন"
+
+#: .\fuel\templates\dashboard.html:50
+msgid "Verify"
+msgstr "যাচাই করুন"
+
+#: .\fuel\templates\dashboard.html:70
+msgid "Clear search"
+msgstr "সার্চ মুছুন"
+
+#: .\fuel\templates\dashboard.html:93
+msgid "Vehicle overview"
+msgstr "গাড়ির সারাংশ"
+
+#: .\fuel\templates\dashboard.html:114 .\users\forms.py:9
+msgid "Owner name"
+msgstr "মালিকের নাম"
+
+#: .\fuel\templates\dashboard.html:118
+msgid "Fuel type"
+msgstr "জ্বালানির ধরন"
+
+#: .\fuel\templates\dashboard.html:122 .\users\forms.py:22
+#: .\users\templates\user_dashboard.html:117
+msgid "Vehicle type"
+msgstr "গাড়ির ধরন"
+
+#: .\fuel\templates\dashboard.html:129
+msgid "Daily limit"
+msgstr "দৈনিক সীমা"
+
+#: .\fuel\templates\dashboard.html:133
+msgid "Taken"
+msgstr "নেওয়া হয়েছে"
+
+#: .\fuel\templates\dashboard.html:137
+msgid "Balance"
+msgstr "অবশিষ্ট"
+
+#: .\fuel\templates\dashboard.html:147
+msgid "Provide fuel"
+msgstr "জ্বালানি দিন"
+
+#: .\fuel\templates\dashboard.html:153
+msgid "Quota locked"
+msgstr "কোটা শেষ"
+
+#: .\fuel\templates\dashboard.html:154
+msgid "This vehicle has used its daily fuel quota."
+msgstr "গাড়িটির আজকের জ্বালানির কোটা শেষ।"
+
+#: .\fuel\templates\dashboard.html:162
+msgid "Select pump station"
+msgstr "পাম্প নির্বাচন করুন"
+
+#: .\fuel\templates\dashboard.html:164
+msgid "Choose pump"
+msgstr "পাম্প বাছুন"
+
+#: .\fuel\templates\dashboard.html:166
+msgid "Stock"
+msgstr "মজুত"
+
+#: .\fuel\templates\dashboard.html:176
+msgid "Maximum"
+msgstr "সর্বোচ্চ"
+
+#: .\fuel\templates\dashboard.html:187
+msgid "Submit fuel"
+msgstr "জ্বালানি নিশ্চিত করুন"
+
+#: .\fuel\templates\fuel_history.html:7
+#: .\users\templates\user_dashboard.html:100
+msgid "Fuel history"
+msgstr "জ্বালানির ইতিহাস"
+
+#: .\fuel\templates\fuel_history.html:17
+msgid "Back to dashboard"
+msgstr "ড্যাশবোর্ডে ফিরুন"
+
+#: .\fuel\templates\fuel_history.html:23
+msgid "Fuel transaction history"
+msgstr "জ্বালানি লেনদেনের ইতিহাস"
+
+#: .\fuel\templates\fuel_history.html:31
+msgid "Date"
+msgstr "তারিখ"
+
+#: .\fuel\templates\fuel_history.html:32
+msgid "Amount taken"
+msgstr "নেওয়া পরিমাণ"
+
+#: .\fuel\templates\fuel_history.html:44
+msgid "Liters"
+msgstr "লিটার"
+
+#: .\fuel\templates\fuel_history.html:61
+msgid "No fuel history found."
+msgstr "কোনো জ্বালানি লেনদেনের ইতিহাস নেই।"
+
+#: .\fuel\templates\fuel_history.html:62
+msgid "Your fuel transactions will appear here."
+msgstr "আপনার জ্বালানি লেনদেন এখানে দেখা যাবে।"
+
+#: .\fuel\templates\pump_list.html:42
+msgid "Fuel pump directory"
+msgstr "জ্বালানি পাম্পের তালিকা"
+
+#: .\fuel\templates\pump_list.html:43
+msgid "Find pumps by district or area and check their reported fuel stock."
+msgstr "জেলা বা এলাকা অনুযায়ী পাম্প খুঁজুন এবং জানানো জ্বালানির মজুত দেখুন।"
+
+#: .\fuel\templates\pump_list.html:48
+msgid "Add new pump"
+msgstr "নতুন পাম্প যোগ করুন"
+
+#: .\fuel\templates\pump_list.html:54
+msgid "District or area"
+msgstr "জেলা বা এলাকা"
+
+#: .\fuel\templates\pump_list.html:56
+msgid "Enter a district or area"
+msgstr "জেলা বা এলাকার নাম লিখুন"
+
+#: .\fuel\templates\pump_list.html:59
+msgid "Find pumps"
+msgstr "পাম্প খুঁজুন"
+
+#: .\fuel\templates\pump_list.html:81
+msgid "License number"
+msgstr "লাইসেন্স নম্বর"
+
+#: .\fuel\templates\pump_list.html:87
+msgid "Available stock"
+msgstr "উপলব্ধ মজুত"
+
+#: .\fuel\templates\pump_list.html:90
+msgid "Status"
+msgstr "অবস্থা"
+
+#: .\fuel\templates\pump_list.html:117
+msgid "Not provided"
+msgstr "উল্লেখ নেই"
+
+#: .\fuel\templates\pump_list.html:130
+msgid "Click for directions"
+msgstr "দিকনির্দেশ দেখতে ক্লিক করুন"
+
+#: .\fuel\templates\pump_list.html:134
+msgid "OpenStreetMap record"
+msgstr "OpenStreetMap-এর তথ্য"
+
+#: .\fuel\templates\pump_list.html:145
+msgid "Stock last reported"
+msgstr "মজুতের সর্বশেষ তথ্য"
+
+#: .\fuel\templates\pump_list.html:148 .\fuel\templates\pump_list.html:169
+msgid "Stock unknown"
+msgstr "স্টকের তথ্য নেই"
+
+#: .\fuel\templates\pump_list.html:159
+msgid "Update"
+msgstr "আপডেট"
+
+#: .\fuel\templates\pump_list.html:174
+msgid "In stock"
+msgstr "মজুত আছে"
+
+#: .\fuel\templates\pump_list.html:179
+msgid "Low stock"
+msgstr "মজুত কম"
+
+#: .\fuel\templates\pump_list.html:192
+msgid "No pumps match this district or area."
+msgstr "এই জেলা বা এলাকার সঙ্গে মেলে এমন কোনো পাম্প নেই।"
+
+#: .\fuel\templates\pump_list.html:194
+msgid "No pumps found in the system."
+msgstr "সিস্টেমে কোনো পাম্প পাওয়া যায়নি।"
+
+#: .\fuel\templates\pump_list.html:205
+msgid "Map data"
+msgstr "মানচিত্রের তথ্য"
+
+#: .\fuel\templates\pump_list.html:205
+msgid "Some station details may be incomplete; verify before travel."
+msgstr "কিছু পাম্পের তথ্য অসম্পূর্ণ হতে পারে; যাওয়ার আগে যাচাই করুন।"
+
+#: .\fuel\views.py:38
+msgid "A license plate is required."
+msgstr "গাড়ির রেজিস্ট্রেশন নম্বর দিতে হবে।"
+
+#: .\fuel\views.py:47
+msgid "No vehicle is registered with this license plate."
+msgstr "এই রেজিস্ট্রেশন নম্বরে কোনো গাড়ি নিবন্ধিত নেই।"
+
+#: .\fuel\views.py:60
+#, python-format
+msgid "Vehicle %(plate)s can receive fuel. Remaining quota: %(amount)s L."
+msgstr "গাড়ি %(plate)s জ্বালানি নিতে পারবে। অবশিষ্ট কোটা: %(amount)s লিটার।"
+
+#: .\fuel\views.py:65
+#, python-format
+msgid "Today's fuel quota is exhausted for %(plate)s."
+msgstr "গাড়ি %(plate)s-এর আজকের জ্বালানির কোটা শেষ।"
+
+#: .\fuel\views.py:101
+msgid "No vehicle found with this license plate."
+msgstr "এই রেজিস্ট্রেশন নম্বরে কোনো গাড়ি পাওয়া যায়নি।"
+
+#: .\fuel\views.py:105
+msgid "Enter a valid fuel amount and select a pump."
+msgstr "সঠিক জ্বালানির পরিমাণ লিখুন এবং একটি পাম্প নির্বাচন করুন।"
+
+#: .\fuel\views.py:122
+#, python-format
+msgid "Request denied. Remaining quota is %(amount)s L."
+msgstr "অনুরোধটি গ্রহণ করা হয়নি। অবশিষ্ট কোটা %(amount)s লিটার।"
+
+#: .\fuel\views.py:127
+#, python-format
+msgid "Stock is not reported for %(pump)s. Update it before dispensing."
+msgstr "%(pump)s পাম্পের স্টকের তথ্য নেই। জ্বালানি দেওয়ার আগে স্টক আপডেট করুন।"
+
+#: .\fuel\views.py:132
+#, python-format
+msgid "Not enough stock in %(pump)s. Available: %(amount)s L."
+msgstr "%(pump)s-এ পর্যাপ্ত জ্বালানি নেই। আছে: %(amount)s লিটার।"
+
+#: .\fuel\views.py:151
+#, python-format
+msgid "%(amount)s L fuel dispensed from %(pump)s."
+msgstr "%(pump)s থেকে %(amount)s লিটার জ্বালানি দেওয়া হয়েছে।"
+
+#: .\fuel\views.py:165
+msgid "Vehicle not found."
+msgstr "গাড়ি পাওয়া যায়নি।"
+
+#: .\fuel\views.py:168
+msgid "Invalid pump."
+msgstr "পাম্পের তথ্য সঠিক নয়।"
+
+#: .\fuel\views.py:200
+#, python-format
+msgid "Stock updated for %(pump)s."
+msgstr "%(pump)s পাম্পের মজুত আপডেট হয়েছে।"
+
+#: .\fuel\views.py:203
+msgid "Enter a valid stock amount (0 or more liters)."
+msgstr "সঠিক মজুতের পরিমাণ লিখুন (০ বা তার বেশি লিটার)।"
+
+#: .\users\forms.py:10
+msgid "Phone number"
+msgstr "ফোন নম্বর"
+
+#: .\users\forms.py:11
+msgid "Vehicle license number"
+msgstr "গাড়ির রেজিস্ট্রেশন নম্বর"
+
+#: .\users\forms.py:14
+msgid "Upload profile picture"
+msgstr "প্রোফাইল ছবি আপলোড করুন"
+
+#: .\users\forms.py:30
+msgid "Required fuel type"
+msgstr "প্রয়োজনীয় জ্বালানির ধরন"
+
+#: .\users\forms.py:39
+msgid "Use up to 150 characters. Letters, numbers, and @/./+/-/_ are allowed."
+msgstr ""
+"সর্বোচ্চ ১৫০ অক্ষর ব্যবহার করুন। অক্ষর, সংখ্যা ও @/./+/-/_ চিহ্ন ব্যবহার করা যাবে।"
+
+#: .\users\forms.py:42
+msgid "Use at least 8 characters. Avoid common passwords and personal details."
+msgstr "কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন। সাধারণ পাসওয়ার্ড ও ব্যক্তিগত তথ্য এড়িয়ে চলুন।"
+
+#: .\users\forms.py:45
+msgid "Enter the same password again to confirm it."
+msgstr "নিশ্চিত করতে একই পাসওয়ার্ড আবার লিখুন।"
+
+#: .\users\forms.py:54
+msgid "A vehicle with this license plate is already registered."
+msgstr "এই রেজিস্ট্রেশন নম্বরের গাড়িটি ইতিমধ্যে নিবন্ধিত।"
+
+#: .\users\templates\partials\language_switcher.html:5
+msgid "Switch to English"
+msgstr "English-এ পরিবর্তন করুন"
+
+#: .\users\templates\partials\language_switcher.html:6
+msgid "Switch to Bengali"
+msgstr "বাংলায় পরিবর্তন করুন"
+
+#: .\users\templates\sign_in.html:8 .\users\templates\sign_in.html:51
+msgid "Sign In"
+msgstr "লগইন"
+
+#: .\users\templates\sign_in.html:21
+msgid "Fuel made simple"
+msgstr "সহজ জ্বালানি ব্যবস্থাপনা"
+
+#: .\users\templates\sign_in.html:22
+msgid "Keep every journey moving."
+msgstr "প্রতিটি যাত্রা সচল রাখুন।"
+
+#: .\users\templates\sign_in.html:23
+msgid ""
+"Manage your vehicle fuel details and keep track of your daily fuel status in "
+"one place."
+msgstr "গাড়ির জ্বালানি-সংক্রান্ত তথ্য ও দৈনিক অবস্থা এক জায়গায় রাখুন।"
+
+#: .\users\templates\sign_in.html:25
+msgid "Your account, protected"
+msgstr "আপনার অ্যাকাউন্ট সুরক্ষিত"
+
+#: .\users\templates\sign_in.html:26
+msgid "Your fuel status at a glance"
+msgstr "জ্বালানির অবস্থা এক নজরে"
+
+#: .\users\templates\sign_in.html:27
+msgid "Find nearby pump stations"
+msgstr "কাছাকাছি পাম্প খুঁজুন"
+
+#: .\users\templates\sign_in.html:37
+msgid "Secure sign in"
+msgstr "নিরাপদে লগইন করুন"
+
+#: .\users\templates\sign_in.html:41
+msgid "Welcome back"
+msgstr "আবারও স্বাগতম"
+
+#: .\users\templates\sign_in.html:42
+msgid "Sign in to your account"
+msgstr "আপনার অ্যাকাউন্টে লগইন করুন"
+
+#: .\users\templates\sign_in.html:43
+msgid "Enter your username and password to continue."
+msgstr "চালিয়ে যেতে আপনার ইউজারনেম ও পাসওয়ার্ড লিখুন।"
+
+#: .\users\templates\sign_in.html:56
+msgid "New to Fuel Management?"
+msgstr "নতুন ব্যবহারকারী?"
+
+#: .\users\templates\sign_in.html:57
+msgid "Create an account"
+msgstr "অ্যাকাউন্ট তৈরি করুন"
+
+#: .\users\templates\sign_up.html:8 .\users\templates\sign_up.html:101
+msgid "Create Account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+#: .\users\templates\sign_up.html:21
+msgid "Get started"
+msgstr "শুরু করুন"
+
+#: .\users\templates\sign_up.html:22
+msgid "Your vehicle. Your fuel. All in one place."
+msgstr "আপনার গাড়ি, আপনার জ্বালানি—সব এক জায়গায়।"
+
+#: .\users\templates\sign_up.html:23
+msgid ""
+"Create an account and register your vehicle to start using your personal "
+"fuel dashboard."
+msgstr ""
+"ব্যক্তিগত জ্বালানি ড্যাশবোর্ড ব্যবহার শুরু করতে অ্যাকাউন্ট তৈরি করে গাড়ি নিবন্ধন করুন।"
+
+#: .\users\templates\sign_up.html:25
+msgid "Keep vehicle details together"
+msgstr "গাড়ির তথ্য এক জায়গায় রাখুন"
+
+#: .\users\templates\sign_up.html:26
+msgid "Check your daily fuel balance"
+msgstr "দৈনিক জ্বালানির অবশিষ্ট পরিমাণ দেখুন"
+
+#: .\users\templates\sign_up.html:27
+msgid "Review your fuel history"
+msgstr "জ্বালানির ইতিহাস দেখুন"
+
+#: .\users\templates\sign_up.html:37
+msgid "Quick registration"
+msgstr "দ্রুত নিবন্ধন"
+
+#: .\users\templates\sign_up.html:41
+msgid "Create your account"
+msgstr "আপনার অ্যাকাউন্ট তৈরি করুন"
+
+#: .\users\templates\sign_up.html:42
+msgid "Register your vehicle"
+msgstr "আপনার গাড়ি নিবন্ধন করুন"
+
+#: .\users\templates\sign_up.html:43
+msgid "Fill in your account and vehicle information below."
+msgstr "নিচে আপনার অ্যাকাউন্ট ও গাড়ির তথ্য দিন।"
+
+#: .\users\templates\sign_up.html:106
+msgid "Already registered?"
+msgstr "আগেই নিবন্ধন করেছেন?"
+
+#: .\users\templates\sign_up.html:107
+msgid "Sign in"
+msgstr "লগইন করুন"
+
+#: .\users\templates\user_dashboard.html:7
+msgid "My dashboard"
+msgstr "আমার ড্যাশবোর্ড"
+
+#: .\users\templates\user_dashboard.html:21
+msgid "Fuel"
+msgstr "জ্বালানি"
+
+#: .\users\templates\user_dashboard.html:21
+msgid "Management"
+msgstr "ব্যবস্থাপনা"
+
+#: .\users\templates\user_dashboard.html:45
+msgid "Access denied"
+msgstr "প্রবেশাধিকার নেই"
+
+#: .\users\templates\user_dashboard.html:67
+msgid "Dashboard overview"
+msgstr "ড্যাশবোর্ডের সারাংশ"
+
+#: .\users\templates\user_dashboard.html:69
+#, python-format
+msgid "Good day, %(owner)s!"
+msgstr "শুভদিন, %(owner)s!"
+
+#: .\users\templates\user_dashboard.html:72
+msgid "Live fuel status for:"
+msgstr "জ্বালানির বর্তমান অবস্থা:"
+
+#: .\users\templates\user_dashboard.html:82
+msgid "Smart pass"
+msgstr "স্মার্ট পাস"
+
+#: .\users\templates\user_dashboard.html:90
+msgid "Quick actions"
+msgstr "দ্রুত কাজ"
+
+#: .\users\templates\user_dashboard.html:96
+msgid "View pumps"
+msgstr "পাম্প দেখুন"
+
+#: .\users\templates\user_dashboard.html:108
+msgid "Vehicle details"
+msgstr "গাড়ির বিবরণ"
+
+#: .\users\templates\user_dashboard.html:121
+msgid "Fuel required"
+msgstr "প্রয়োজনীয় জ্বালানি"
+
+#: .\users\templates\user_dashboard.html:125
+msgid "Contact number"
+msgstr "যোগাযোগের নম্বর"
+
+#: .\users\templates\user_dashboard.html:135
+msgid "Daily quota"
+msgstr "দৈনিক কোটা"
+
+#: .\users\templates\user_dashboard.html:136
+#: .\users\templates\user_dashboard.html:146
+#: .\users\templates\user_dashboard.html:157
+msgid "liters"
+msgstr "লিটার"
+
+#: .\users\templates\user_dashboard.html:145
+msgid "Consumed today"
+msgstr "আজ ব্যবহৃত"
+
+#: .\users\templates\user_dashboard.html:155
+msgid "Available balance"
+msgstr "অবশিষ্ট জ্বালানি"
+
+#: .\users\templates\user_dashboard.html:171
+msgid "You have used your daily fuel quota."
+msgstr "আজকের জ্বালানির কোটা শেষ।"
+
+#: .\users\templates\user_dashboard.html:172
+msgid "Please return tomorrow after midnight."
+msgstr "আগামীকাল রাত ১২টার পর আবার আসুন।"
+
+#: .\users\views.py:23
+msgid "No vehicle is registered for this account."
+msgstr "এই অ্যাকাউন্টে কোনো গাড়ি নিবন্ধিত নেই।"
+
+#~ msgid "View registered fuel pumps and their current stock."
+#~ msgstr "নিবন্ধিত পাম্প ও সেগুলোর বর্তমান মজুত দেখুন।"

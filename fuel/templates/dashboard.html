@@ -1,0 +1,201 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Fuel station POS" %} | {% trans "Fuel Management" %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+
+    <nav class="bg-gray-900 p-4 shadow-lg flex justify-between items-center text-white">
+        <div class="text-xl font-bold flex items-center">
+            <i class="fas fa-gas-pump text-yellow-400 mr-3 text-2xl"></i>
+            <span>{% trans "Pump" %}<span class="text-yellow-400">{% trans "Admin" %}</span></span>
+        </div>
+        <div class="flex items-center space-x-4">
+            {% include "partials/language_switcher.html" %}
+            <span class="bg-gray-800 px-4 py-2 rounded-lg text-sm font-semibold border border-gray-700">
+                <i class="fas fa-chart-line text-green-400 mr-1"></i> {% trans "Today's total" %}: {{ today_fuel_sum }}L
+            </span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm font-semibold transition duration-300">
+                    <i class="fas fa-sign-out-alt mr-1"></i> {% trans "Logout" %}
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="flex-grow container mx-auto px-4 py-8 max-w-5xl flex flex-col">
+
+        {% if not search_active %}
+            <div class="flex-grow flex flex-col items-center justify-center mt-[-50px]">
+                
+                <div class="text-center mb-8">
+                    <i class="fas fa-qrcode text-6xl text-indigo-500 mb-4"></i>
+                    <h1 class="text-4xl font-extrabold text-gray-800">{% trans "Scan or search vehicle" %}</h1>
+                    <p class="text-gray-500 mt-2 text-lg">{% trans "Enter a license plate to check the fuel quota." %}</p>
+                </div>
+
+                <form method="GET" action="" class="w-full max-w-2xl">
+                    <div class="relative flex items-center">
+                        <i class="fas fa-search absolute left-6 text-gray-400 text-xl"></i>
+                        <input type="text" name="search_license" placeholder="{% trans 'Enter vehicle license plate' %}" required autocomplete="off"
+                            class="w-full pl-16 pr-6 py-5 text-xl rounded-full border-2 border-gray-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-200 outline-none transition shadow-lg">
+                        <button type="submit" class="absolute right-3 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-bold text-lg transition shadow-md">
+                            {% trans "Verify" %}
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        {% endif %}
+
+
+        {% if search_active %}
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 mb-6 flex justify-between items-center">
+                <form method="GET" action="" class="flex w-full max-w-lg relative">
+                    <input type="text" name="search_license" value="{{ search_query }}" required
+                        class="w-full pl-4 pr-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:border-indigo-500">
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-r-lg font-bold transition">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                <a href="?" class="text-gray-500 hover:text-indigo-600 font-semibold text-sm transition">
+                    <i class="fas fa-times-circle mr-1"></i> {% trans "Clear search" %}
+                </a>
+            </div>
+
+            {% if error_message %}
+                <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-6 rounded-xl shadow-sm mb-6 flex items-center">
+                    <i class="fas fa-exclamation-triangle text-3xl mr-4"></i>
+                    <p class="font-bold text-lg">{{ error_message }}</p>
+                </div>
+            {% endif %}
+            
+            {% if message %}
+                <div class="bg-{% if is_eligible %}green{% else %}red{% endif %}-100 border-l-4 border-{% if is_eligible %}green{% else %}red{% endif %}-500 text-{% if is_eligible %}green{% else %}red{% endif %}-700 p-6 rounded-xl shadow-sm mb-6 flex items-center">
+                    <i class="fas fa-{% if is_eligible %}check-circle{% else %}ban{% endif %} text-3xl mr-4"></i>
+                    <p class="font-bold text-lg">{{ message }}</p>
+                </div>
+            {% endif %}
+
+            {% if car %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"> 
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+                <h2 class="text-xl font-bold mb-5 text-gray-800 border-b pb-3 flex items-center">
+                    <i class="fas fa-id-card text-indigo-500 mr-2"></i> {% trans "Vehicle overview" %}
+                </h2>
+                
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-6">
+                    
+                    <div class="flex-shrink-0">
+                        {% if car.profile_pic %}
+                            <img src="{{ car.profile_pic.url }}" alt="{{ car.owner_name }}" class="w-28 h-28 rounded-full object-cover border-4 border-indigo-100 shadow-md">
+                        {% else %}
+                            <div class="w-28 h-28 rounded-full bg-indigo-50 flex items-center justify-center border-4 border-indigo-100 shadow-inner">
+                                <i class="fas fa-user-circle text-6xl text-indigo-300"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 flex-grow w-full md:w-auto">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-500 font-bold uppercase mb-1">{% trans "License plate" %}</p>
+                            <p class="font-extrabold text-gray-900">{{ car.license_plate }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-500 font-bold uppercase mb-1">{% trans "Owner name" %}</p>
+                            <p class="font-extrabold text-gray-900">{{ car.owner_name }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-500 font-bold uppercase mb-1">{% trans "Fuel type" %}</p>
+                            <p class="font-extrabold text-blue-600 capitalize"><i class="fas fa-tint text-sm"></i> {{ car.get_fuel_type_display }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-500 font-bold uppercase mb-1">{% trans "Vehicle type" %}</p>
+                            <p class="font-extrabold text-gray-900 capitalize">{{ car.get_vehicle_type_display }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-blue-50 py-4 rounded-xl border border-blue-100">
+                        <p class="text-sm text-blue-600 font-bold uppercase">{% trans "Daily limit" %}</p>
+                        <h3 class="text-2xl font-black text-gray-800">{{ daily_limit }}<span class="text-sm ml-1">L</span></h3>
+                    </div>
+                    <div class="bg-yellow-50 py-4 rounded-xl border border-yellow-100">
+                        <p class="text-sm text-yellow-600 font-bold uppercase">{% trans "Taken" %}</p>
+                        <h3 class="text-2xl font-black text-gray-800">{{ total_taken_today }}<span class="text-sm ml-1">L</span></h3>
+                    </div>
+                    <div class="{% if remaining_fuel == 0 %}bg-red-50 border-red-100{% else %}bg-green-50 border-green-100{% endif %} py-4 rounded-xl border">
+                        <p class="text-sm {% if remaining_fuel == 0 %}text-red-600{% else %}text-green-600{% endif %} font-bold uppercase">{% trans "Balance" %}</p>
+                        <h3 class="text-2xl font-black {% if remaining_fuel == 0 %}text-red-600{% else %}text-green-600{% endif %}">{{ remaining_fuel }}<span class="text-sm ml-1">L</span></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-lg border-2 border-indigo-100 p-6">
+                <h2 class="text-xl font-extrabold mb-5 text-gray-800 flex items-center">
+                    <i class="fas fa-gas-pump text-indigo-500 mr-2"></i> {% trans "Provide fuel" %}
+                </h2>
+                
+                {% if remaining_fuel == 0 %}
+                    <div class="bg-red-50 p-5 rounded-xl border border-red-200 text-center mt-4">
+                        <i class="fas fa-lock text-4xl text-red-400 mb-3"></i>
+                        <h3 class="text-lg font-bold text-red-700">{% trans "Quota locked" %}</h3>
+                        <p class="text-sm text-red-600 font-medium mt-1">{% trans "This vehicle has used its daily fuel quota." %}</p>
+                    </div>
+                {% else %}
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <input type="hidden" name="plate_number" value="{{ car.license_plate }}">
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">{% trans "Select pump station" %}</label>
+                            <select name="pump_id" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 bg-gray-50 hover:border-gray-400 transition">
+                                <option value="" disabled selected>-- {% trans "Choose pump" %} --</option>
+                                {% for pump in pumps %}
+                                    <option value="{{ pump.id }}">{{ pump.pump_name }} ({% trans "Stock" %}: {{ pump.available_stock }}L)</option>
+                                {% endfor %}
+                            </select>
+                            {% if fuel_issue_form.pump_id.errors %}
+                                <p class="mt-2 text-sm text-red-600">{{ fuel_issue_form.pump_id.errors }}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">{% trans "Fuel amount (liters)" %}</label>
+                            <input type="number" step="0.1" min="0.1" name="fuel_amount" required max="{{ remaining_fuel }}" value="{{ fuel_issue_form.fuel_amount.value|default_if_none:'' }}" placeholder="{% trans 'Maximum' %}: {{ remaining_fuel }}L"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 bg-gray-50 text-lg font-bold">
+                            {% if fuel_issue_form.fuel_amount.errors %}
+                                <p class="mt-2 text-sm text-red-600">{{ fuel_issue_form.fuel_amount.errors }}</p>
+                            {% endif %}
+                        </div>
+                        {% if fuel_issue_form.non_field_errors %}
+                            <p class="mb-4 text-sm text-red-600">{{ fuel_issue_form.non_field_errors }}</p>
+                        {% endif %}
+                        
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 px-4 rounded-xl transition duration-300 shadow-md text-lg flex items-center justify-center transform hover:-translate-y-0.5">
+                            <i class="fas fa-check-circle mr-2"></i> {% trans "Submit fuel" %}
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+{% endif %}
+
+        {% endif %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Pump list" %} | {% trans "Fuel Management" %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center text-white">
+            <a class="text-xl font-bold tracking-wide" href="{% url 'pump_list_view' %}">
+                <i class="fas fa-gas-pump text-yellow-400 mr-2"></i> {% trans "Fuel Management System" %}
+            </a>
+            <div class="flex space-x-4">
+                {% include "partials/language_switcher.html" %}
+                {% if request.user.is_superuser%}
+                <a href="{% url 'dashboard' %}" class="hover:text-yellow-400 transition"><i class="fas fa-home"></i> {% trans "Home" %}</a>
+                {% endif %}
+                {% if request.user.username %}
+                <a href="{% url 'my-dashboard' %}" class="hover:text-yellow-400 transition"><i class="fas fa-home"></i> {% trans "Home" %}</a>
+                {% endif %}
+                {% comment %} <a href="#" class="text-yellow-400 font-semibold"><i class="fas fa-list"></i> Pump List</a> {% endcomment %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto mt-10 px-4 max-w-6xl">
+        
+        <!-- Header Section -->
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">{% trans "Fuel pump directory" %}</h2>
+                <p class="text-gray-500 mt-1">{% trans "Find pumps by district or area and check their reported fuel stock." %}</p>
+            </div>
+            <!-- Optional Add Button (Can link to admin later) -->
+             {% if request.user.is_superuser %}
+            <a href="{% url 'add_pump_view' %}"class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-300">
+                <i class="fas fa-plus mr-1"></i> {% trans "Add new pump" %}
+            </a>
+            {% endif %}
+        </div>
+
+        <form method="get" action="{% url 'pump_list_view' %}" class="mb-6 flex flex-col gap-3 sm:flex-row">
+            <label class="sr-only" for="pump-area">{% trans "District or area" %}</label>
+            <input id="pump-area" name="area" value="{{ area }}" maxlength="255"
+                   placeholder="{% trans 'Enter a district or area' %}"
+                   class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3">
+            <button type="submit" class="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
+                {% trans "Find pumps" %}
+            </button>
+        </form>
+
+        {% if messages %}
+        <div class="mb-4 space-y-2" role="status">
+            {% for message in messages %}
+            <p class="rounded-lg bg-blue-50 px-4 py-3 text-blue-800">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Table Card -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+            <div class="overflow-x-auto">
+                <table class="min-w-full leading-normal">
+                    <thead class="bg-gray-50 text-gray-700">
+                        <tr>
+                            <th class="px-5 py-4 border-b border-gray-200 text-left text-sm font-semibold uppercase tracking-wider">
+                                {% trans "Pump name" %}
+                            </th>
+                            <th class="px-5 py-4 border-b border-gray-200 text-left text-sm font-semibold uppercase tracking-wider">
+                                {% trans "License number" %}
+                            </th>
+                            <th class="px-5 py-4 border-b border-gray-200 text-left text-sm font-semibold uppercase tracking-wider">
+                                {% trans "Location" %}
+                            </th>
+                            <th class="px-5 py-4 border-b border-gray-200 text-center text-sm font-semibold uppercase tracking-wider">
+                                {% trans "Available stock" %}
+                            </th>
+                            <th class="px-5 py-4 border-b border-gray-200 text-center text-sm font-semibold uppercase tracking-wider">
+                                {% trans "Status" %}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ডাটাবেজ থেকে ডেটা নিয়ে লুপ চালানো হচ্ছে -->
+                        {% for pump in pumps %}
+                        <tr class="hover:bg-gray-50 transition duration-150">
+                            <!-- Pump Name -->
+                            <td class="px-5 py-4 border-b border-gray-200 text-sm">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                                        <i class="fas fa-gas-pump"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-gray-900 font-bold whitespace-no-wrap">
+                                            {{ pump.pump_name }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </td>
+                            <!-- License Number -->
+                            <td class="px-5 py-4 border-b border-gray-200 text-sm">
+                                <p class="text-gray-700 whitespace-no-wrap font-mono bg-gray-100 px-2 py-1 rounded inline-block">
+                                    {% if pump.license_number %}
+                                        {{ pump.license_number }}
+                                    {% else %}
+                                        {% trans "Not provided" %}
+                                    {% endif %}
+                                </p>
+                            </td>
+                            <!-- Location -->
+                            <td class="px-5 py-4 border-b border-gray-200 text-sm">
+                                <!-- urlencode ফিল্টারটি জায়গার নামের মাঝখানের স্পেসগুলো গুগল ম্যাপের উপযোগী করে দেবে -->
+                                <a href="https://www.google.com/maps/dir/?api=1&destination={{ pump.location|urlencode }}" target="_blank" 
+                                   class="inline-flex items-center text-blue-600 hover:text-blue-800 font-semibold transition group">
+                                    <i class="fas fa-map-marker-alt text-red-500 mr-2 group-hover:animate-bounce"></i> 
+                                    {{ pump.location }}
+                                    <i class="fas fa-external-link-alt ml-2 text-xs opacity-50 group-hover:opacity-100"></i>
+                                </a>
+                                <p class="text-xs text-gray-500 mt-1">{% trans "Click for directions" %}</p>
+                                {% if pump.source_reference %}
+                                <a href="{{ pump.source_reference }}" target="_blank" rel="noopener noreferrer"
+                                   class="mt-1 inline-block text-xs text-blue-600 hover:underline">
+                                    {% trans "OpenStreetMap record" %}
+                                </a>
+                                {% endif %}
+                            </td>
+                            <!-- Available Stock -->
+                            <td class="px-5 py-4 border-b border-gray-200 text-sm text-center">
+                                {% if pump.stock_is_known %}
+                                <p class="text-gray-900 font-bold text-lg whitespace-no-wrap">
+                                    {{ pump.available_stock }} L
+                                </p>
+                                <p class="mt-1 text-xs text-gray-500">
+                                    {% trans "Stock last reported" %}: {{ pump.stock_updated_at|date:"M j, Y, P" }}
+                                </p>
+                                {% else %}
+                                <p class="text-gray-600 font-semibold">{% trans "Stock unknown" %}</p>
+                                {% endif %}
+                                {% if request.user.is_staff %}
+                                <form method="post" action="{% url 'update_pump_stock' pump.pk %}" class="mt-2 flex items-center justify-center gap-2">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="area" value="{{ area }}">
+                                    <label class="sr-only" for="stock-{{ pump.pk }}">{% trans "Available stock (liters)" %}</label>
+                                    <input id="stock-{{ pump.pk }}" name="available_stock" type="number"
+                                           min="0" step="0.1" value="{{ pump.available_stock|default_if_none:'' }}" required
+                                           class="w-28 rounded border border-gray-300 px-2 py-1">
+                                    <button type="submit" class="rounded bg-gray-800 px-3 py-1 text-white hover:bg-gray-700">
+                                        {% trans "Update" %}
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                            <!-- Status (স্টক অনুযায়ী ডাইনামিক ব্যাজ) -->
+                            <td class="px-5 py-4 border-b border-gray-200 text-sm text-center">
+                                {% if not pump.stock_is_known %}
+                                    <span class="relative inline-block px-3 py-1 font-semibold text-gray-700 leading-tight">
+                                        <span aria-hidden class="absolute inset-0 bg-gray-200 opacity-50 rounded-full"></span>
+                                        <span class="relative">{% trans "Stock unknown" %}</span>
+                                    </span>
+                                {% elif pump.available_stock > 100 %}
+                                    <span class="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
+                                        <span aria-hidden class="absolute inset-0 bg-green-200 opacity-50 rounded-full"></span>
+                                        <span class="relative"><i class="fas fa-check-circle mr-1"></i> {% trans "In stock" %}</span>
+                                    </span>
+                                {% else %}
+                                    <span class="relative inline-block px-3 py-1 font-semibold text-red-900 leading-tight">
+                                        <span aria-hidden class="absolute inset-0 bg-red-200 opacity-50 rounded-full"></span>
+                                        <span class="relative"><i class="fas fa-exclamation-triangle mr-1"></i> {% trans "Low stock" %}</span>
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <!-- যদি ডাটাবেজে কোনো পাম্প না থাকে -->
+                        <tr>
+                            <td colspan="5" class="px-5 py-8 border-b border-gray-200 text-center bg-white text-sm">
+                                <div class="text-gray-500 flex flex-col items-center">
+                                    <i class="fas fa-box-open text-4xl mb-3 text-gray-300"></i>
+                                    <p class="text-lg">
+                                        {% if area %}
+                                            {% trans "No pumps match this district or area." %}
+                                        {% else %}
+                                            {% trans "No pumps found in the system." %}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-4 text-center text-xs text-gray-500">
+                {% trans "Map data" %} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline">OpenStreetMap contributors</a> · {% trans "Some station details may be incomplete; verify before travel." %}
+            </p>
+        </div>
+    </div>
+</body>
+</html>

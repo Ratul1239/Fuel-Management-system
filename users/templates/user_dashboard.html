@@ -1,0 +1,197 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "My dashboard" %} | {% trans "Fuel Management" %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen">
+
+    <nav class="bg-blue-800 p-4 shadow-lg flex justify-between items-center text-white">
+        <div class="text-xl font-bold flex items-center">
+            <i class="fas fa-gas-pump text-blue-300 mr-3 text-2xl"></i>
+            <span>{% trans "Fuel" %}<span class="text-blue-300">{% trans "Management" %}</span></span>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            {% include "partials/language_switcher.html" %}
+            <span class="font-medium">
+                <i class="fas fa-user-circle mr-1 text-blue-300"></i> {{ user.username }}
+            </span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm font-semibold transition duration-300 shadow-md">
+                    <i class="fas fa-sign-out-alt mr-1"></i> {% trans "Logout" %}
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl mt-6">
+
+        {% if error %}
+            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-6 rounded-lg shadow-sm flex items-center" role="alert">
+                <i class="fas fa-exclamation-triangle text-2xl mr-4"></i>
+                <div>
+                    <p class="font-bold">{% trans "Access denied" %}</p>
+                    <p>{{ error }}</p>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-6 transition hover:shadow-md duration-300">
+                    
+                    <div class="hidden sm:block flex-shrink-0">
+                        {% if car.profile_pic %}
+                            <img src="{{ car.profile_pic.url }}" alt="Profile Picture" class="w-24 h-24 rounded-full object-cover border-4 border-blue-100 shadow-md">
+                        {% else %}
+                            <div class="bg-blue-100 text-blue-600 w-24 h-24 rounded-full flex items-center justify-center text-4xl shadow-inner">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-blue-600 uppercase tracking-wider">{% trans "Dashboard overview" %}</p>
+                        <h1 class="text-3xl font-extrabold text-gray-900 mt-1">
+                            {% blocktrans with owner=car.owner_name %}Good day, {{ owner }}!{% endblocktrans %} 👋
+                        </h1>
+                        <p class="text-gray-500 mt-3 font-medium">
+                            {% trans "Live fuel status for:" %}
+                            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full font-bold ml-1 border border-blue-100">
+                                <i class="far fa-calendar-alt mr-1"></i> {{ date_today }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white py-4 px-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center transition hover:shadow-md duration-300">
+                    <h3 class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-3 flex items-center">
+                        <i class="fas fa-qrcode text-indigo-500 mr-2"></i> {% trans "Smart pass" %}
+                    </h3>
+                    
+                    <div id="qrcode" class="p-2 bg-white border-2 border-indigo-50 rounded-xl shadow-inner"></div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center transition hover:shadow-md duration-300">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-bolt text-yellow-500 mr-2"></i> {% trans "Quick actions" %}
+                    </h3>
+                    
+                    <div class="flex flex-col space-y-3">
+                        <a href="{% url 'pump_list_view' %}" 
+                           class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-xl shadow text-sm font-bold transition duration-300 transform hover:-translate-y-1 flex items-center justify-center text-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i> {% trans "View pumps" %}
+                        </a>
+                         <a href="{% url 'fuel_history' %}" 
+                           class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-3 rounded-xl shadow text-sm font-bold transition duration-300 transform hover:-translate-y-1 flex items-center justify-center text-center">
+                            <i class="fas fa-history mr-2"></i> {% trans "Fuel history" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border border-gray-200">
+                <h2 class="text-xl font-bold mb-5 text-gray-700 border-b pb-3 flex items-center">
+                    <i class="fas fa-car-side text-blue-500 mr-3 text-2xl"></i> {% trans "Vehicle details" %}
+                </h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">{% trans "License plate" %}</p>
+                        <p class="font-bold text-gray-900 text-lg">{{ car.license_plate }}</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">{% trans "Vehicle type" %}</p>
+                        <p class="font-bold text-gray-900 text-lg capitalize">{{ car.get_vehicle_type_display }}</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">{% trans "Fuel required" %}</p>
+                        <p class="font-bold text-blue-600 text-lg capitalize"><i class="fas fa-tint mr-1"></i> {{ car.get_fuel_type_display }}</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">{% trans "Contact number" %}</p>
+                        <p class="font-bold text-gray-900 text-lg">{{ car.phone_number }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-blue-500 hover:shadow-md transition duration-300">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 font-semibold mb-1 uppercase text-sm tracking-wider">{% trans "Daily quota" %}</p>
+                            <h3 class="text-4xl font-extrabold text-gray-800">{{ daily_limit }}<span class="text-lg text-gray-500 ml-1 font-medium"> {% trans "liters" %}</span></h3>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-full text-blue-600 text-2xl"><i class="fas fa-gas-pump"></i></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-yellow-500 hover:shadow-md transition duration-300">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 font-semibold mb-1 uppercase text-sm tracking-wider">{% trans "Consumed today" %}</p>
+                            <h3 class="text-4xl font-extrabold text-gray-800">{{ total_taken_today }}<span class="text-lg text-gray-500 ml-1 font-medium"> {% trans "liters" %}</span></h3>
+                        </div>
+                        <div class="bg-yellow-100 p-4 rounded-full text-yellow-600 text-2xl"><i class="fas fa-fire-flame-simple"></i></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 {% if remaining_fuel == 0 %}border-red-500{% else %}border-green-500{% endif %} hover:shadow-md transition duration-300">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 font-semibold mb-1 uppercase text-sm tracking-wider">{% trans "Available balance" %}</p>
+                            <h3 class="text-4xl font-extrabold {% if remaining_fuel == 0 %}text-red-600{% else %}text-green-600{% endif %}">
+                                {{ remaining_fuel }}<span class="text-lg {% if remaining_fuel == 0 %}text-red-400{% else %}text-green-500{% endif %} ml-1 font-medium"> {% trans "liters" %}</span>
+                            </h3>
+                        </div>
+                        <div class="{% if remaining_fuel == 0 %}bg-red-100 text-red-600{% else %}bg-green-100 text-green-600{% endif %} p-4 rounded-full text-2xl">
+                            {% if remaining_fuel == 0 %}<i class="fas fa-ban"></i>{% else %}<i class="fas fa-check-circle"></i>{% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if remaining_fuel == 0 %}
+                <div class="mt-6 bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-lg flex items-center shadow-sm">
+                    <i class="fas fa-info-circle text-2xl mr-4 text-red-500"></i>
+                    <p class="font-medium">
+                        {% trans "You have used your daily fuel quota." %}
+                        {% trans "Please return tomorrow after midnight." %}
+                    </p>
+                </div>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+    {% if car %}
+    {{ qr_data|json_script:"qr-data" }}
+    <script>
+        const qrElement = document.getElementById("qrcode");
+        const qrData = JSON.parse(document.getElementById("qr-data").textContent);
+        new QRCode(qrElement, {
+            text: Object.entries(qrData).map(([key, value]) => `${key}: ${value}`).join(" | "),
+            width: 120,  // সাইজ একটু ছোট করে দিয়েছি যাতে বক্সের ভেতর সুন্দর লাগে
+            height: 120,
+            colorDark : "#1e1b4b",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

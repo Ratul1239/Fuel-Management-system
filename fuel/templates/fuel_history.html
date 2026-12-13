@@ -1,0 +1,74 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Fuel history" %} | {% trans "Fuel Management" %}</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+<div class="container mx-auto max-w-5xl px-4 py-10">
+<div class="mb-6 flex items-center justify-between">
+    <a class="font-semibold text-blue-700" href="{% url 'my-dashboard' %}">{% trans "Back to dashboard" %}</a>
+    {% include "partials/language_switcher.html" %}
+</div>
+<div class="mt-10 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-10">
+    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+        <h2 class="text-xl font-bold text-gray-700 flex items-center">
+            <i class="fas fa-history text-indigo-500 mr-3"></i> {% trans "Fuel transaction history" %}
+        </h2>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-white text-gray-500 text-sm uppercase tracking-wider border-b border-gray-200">
+                    <th class="px-6 py-4 font-semibold">{% trans "Date" %}</th>
+                    <th class="px-6 py-4 font-semibold">{% trans "Amount taken" %}</th>
+                    <th class="px-6 py-4 font-semibold text-center">{% trans "Pump" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                
+                {% for log in fuel_history %}
+                <tr class="hover:bg-gray-50 transition duration-150">
+                    <td class="px-6 py-4 whitespace-nowrap text-gray-800 font-medium">
+                        <i class="far fa-calendar-alt text-gray-400 mr-2"></i> {{ log.transaction_date }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-blue-600 font-bold text-lg">
+                        {{ log.fuel_amount }} <span class="text-sm font-medium text-gray-500">{% trans "Liters" %}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                            <i class="fas fa-check mr-1"></i> {{ log.pump.pump_name }}
+                        </span>
+                    </td>
+                </tr>
+                
+                <!-- যদি কোনো ডেটা না থাকে (Empty State) -->
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="px-6 py-12 text-center text-gray-500">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="bg-gray-100 p-4 rounded-full mb-3">
+                                <i class="fas fa-receipt text-4xl text-gray-400"></i>
+                            </div>
+                            <p class="text-lg font-bold text-gray-600">{% trans "No fuel history found." %}</p>
+                            <p class="text-sm mt-1">{% trans "Your fuel transactions will appear here." %}</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Add pump" %} | {% trans "Fuel Management" %}</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- জ্যাঙ্গোর ডিফল্ট ফর্মকে মডার্ন লুক দেওয়ার ম্যাজিক সিএসএস -->
+    <style>
+        .django-form p {
+            margin-bottom: 1.25rem;
+        }
+        .django-form label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        .django-form input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+            background-color: #f9fafb;
+        }
+        .django-form input:focus {
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        .django-form .helptext {
+            font-size: 0.75rem;
+            color: #6b7280;
+            display: block;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center text-white">
+            <a class="text-xl font-bold tracking-wide" href="#">
+                <i class="fas fa-gas-pump text-yellow-400 mr-2"></i> {% trans "Fuel Management System" %}
+            </a>
+            <div class="flex space-x-4">
+                {% include "partials/language_switcher.html" %}
+                <a href="{% url 'dashboard' %}" class="hover:text-yellow-400 transition"><i class="fas fa-home"></i> {% trans "Home" %}</a>
+                <a href="{% url 'pump_list_view' %}" class="hover:text-yellow-400 transition"><i class="fas fa-list"></i> {% trans "Pump list" %}</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto mt-12 px-4 max-w-2xl">
+        
+        <!-- Back Button & Header -->
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800"><i class="fas fa-plus-circle text-blue-600 mr-2"></i>{% trans "Register new pump" %}</h2>
+                <p class="text-gray-500 mt-1 text-sm">{% trans "Add a fuel pump; stock can be updated later." %}</p>
+            </div>
+            <!-- আগের পেজে ফিরে যাওয়ার বাটন -->
+            <!-- urls.py তে pump_list এর যে নাম দিয়েছো, সেটা এখানে বসিয়ে নিও -->
+            <a href="{% url 'pump_list_view' %}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-sm transition duration-300">
+                <i class="fas fa-arrow-left mr-1"></i> {% trans "Back to list" %}
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+            
+            <form method="POST" class="django-form">
+                {% csrf_token %}
+                
+                <!-- জ্যাঙ্গো এই ট্যাগটির মাধ্যমেই মডেলের সব ফিল্ড বসিয়ে দেবে -->
+                {{ form.as_p }}
+                
+                <div class="mt-8 border-t border-gray-100 pt-6">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-300 transform hover:-translate-y-1">
+                        <i class="fas fa-save mr-2"></i> {% trans "Save pump details" %}
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+</body>
+</html>

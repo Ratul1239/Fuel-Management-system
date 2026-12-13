@@ -31,7 +31,7 @@ Install the Python packages in a virtual environment:
 ```powershell
 py -3.13 -m venv env
 .\env\Scripts\Activate.ps1
-python -m pip install Django==6.0.4 psycopg2-binary==2.9.12 Pillow==12.2.0
+python -m pip install -r requirements.txt
 ```
 
 ## Local development (Windows)
@@ -87,7 +87,7 @@ Fuel dispensing and stock updates require staff access. Pump lookup is text-base
 
 ## Production environment
 
-Set `DJANGO_ENV=production` in the hosting environment. Do not copy `local_settings.py` to production. Set these environment variables in the hosting provider's secret/configuration panel:
+Set `DJANGO_ENV=production` in the hosting environment (Vercel automatically selects production mode when `VERCEL=1`). Do not copy `local_settings.py` to production. Set these environment variables in the hosting provider's secret/configuration panel:
 
 | Variable | Purpose |
 | --- | --- |
@@ -95,11 +95,12 @@ Set `DJANGO_ENV=production` in the hosting environment. Do not copy `local_setti
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated hostnames, without `https://` |
 | `DJANGO_DEBUG` | Defaults to `false` |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | Comma-separated full origins, e.g. `https://fuel.example.com` |
-| `DB_NAME` | PostgreSQL database name |
-| `DB_USER` | PostgreSQL user |
-| `DB_PASSWORD` | PostgreSQL password |
-| `DB_HOST` | PostgreSQL host |
-| `DB_PORT` | PostgreSQL port |
+| `DATABASE_URL` | PostgreSQL connection URL; use this or the individual `DB_*` values below |
+| `DB_NAME` | PostgreSQL database name (if `DATABASE_URL` is not set) |
+| `DB_USER` | PostgreSQL user (if `DATABASE_URL` is not set) |
+| `DB_PASSWORD` | PostgreSQL password (if `DATABASE_URL` is not set) |
+| `DB_HOST` | PostgreSQL host (if `DATABASE_URL` is not set) |
+| `DB_PORT` | PostgreSQL port (if `DATABASE_URL` is not set) |
 | `DJANGO_SECURE_SSL_REDIRECT` | Defaults to `true`; production should use HTTPS |
 | `DJANGO_SECURE_HSTS_SECONDS` | Defaults to `0`; enable only after HTTPS is confirmed |
 
@@ -112,6 +113,12 @@ python manage.py collectstatic
 ```
 
 Serve `staticfiles/` and uploaded `media/` through the production web server or storage service. Rotate any credentials that were previously stored in source code before deployment. Configure HSTS only after the HTTPS domain and proxy are verified.
+
+### Deploying on Vercel
+
+Vercel detects the project from `manage.py`, installs packages from `requirements.txt`, and uses the Python version in `.python-version`. Add the production environment variables above in the Vercel project settings for every environment you will deploy (Preview and Production). Use your actual Vercel domain in `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS`. When Vercel sets `VERCEL=1`, settings automatically select production mode.
+
+Vercel automatically collects and serves static files because `STATIC_ROOT` is configured. Uploaded profile images need persistent object storage; files written to a Vercel function's local filesystem are not a durable upload store.
 
 ## Tests and checks
 

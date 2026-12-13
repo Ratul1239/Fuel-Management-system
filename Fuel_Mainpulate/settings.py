@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import os
+from urllib.parse import parse_qs, unquote, urlparse
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -26,7 +27,8 @@ def _environment_list(name):
     ]
 
 
-DJANGO_ENV = os.environ.get('DJANGO_ENV', 'local').strip().lower()
+default_environment = 'production' if os.environ.get('VERCEL') == '1' else 'local'
+DJANGO_ENV = os.environ.get('DJANGO_ENV', default_environment).strip().lower()
 if DJANGO_ENV == 'local':
     try:
         from .local_settings import ALLOWED_HOSTS, DATABASES, DEBUG, SECRET_KEY
@@ -49,32 +51,62 @@ elif DJANGO_ENV == 'production':
             'Set DJANGO_ALLOWED_HOSTS to the production domain(s).'
         )
 
-    database_variables = (
-        'DB_NAME',
-        'DB_USER',
-        'DB_PASSWORD',
-        'DB_HOST',
-        'DB_PORT',
-    )
-    missing_database_variables = [
-        name for name in database_variables if not os.environ.get(name)
-    ]
-    if missing_database_variables:
-        raise ImproperlyConfigured(
-            'Set production database environment variables: '
-            + ', '.join(missing_database_variables)
-        )
-
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.environ['DB_NAME'],
-            'USER': os.environ['DB_USER'],
-            'PASSWORD': os.environ['DB_PASSWORD'],
-            'HOST': os.environ['DB_HOST'],
-            'PORT': os.environ['DB_PORT'],
+    database_url = os.environ.get('DATABASE_URL')
+    if database_url:
+        parsed_database_url = urlparse(database_url)
+        if parsed_database_url.scheme not in {'postgres', 'postgresql'}:
+            raise ImproperlyConfigured(
+                'DATABASE_URL must use the postgres or postgresql scheme.'
+            )
+        database_name = parsed_database_url.path.lstrip('/')
+        database_user = unquote(parsed_database_url.username or '')
+        database_password = unquote(parsed_database_url.password or '')
+        database_host = parsed_database_url.hostname
+        if not all((database_name, database_user, database_host)):
+            raise ImproperlyConfigured(
+                'DATABASE_URL must include a database name, user, and host.'
+            )
+        database_options = parse_qs(parsed_database_url.query)
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': database_name,
+                'USER': database_user,
+                'PASSWORD': database_password,
+                'HOST': database_host,
+                'PORT': str(parsed_database_url.port or 5432),
+                'OPTIONS': {
+                    'sslmode': database_options.get('sslmode', ['require'])[0],
+                },
+            }
         }
-    }
+    else:
+        database_variables = (
+            'DB_NAME',
+            'DB_USER',
+            'DB_PASSWORD',
+            'DB_HOST',
+            'DB_PORT',
+        )
+        missing_database_variables = [
+            name for name in database_variables if not os.environ.get(name)
+        ]
+        if missing_database_variables:
+            raise ImproperlyConfigured(
+                'Set DATABASE_URL or production database environment variables: '
+                + ', '.join(missing_database_variables)
+            )
+
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': os.environ['DB_NAME'],
+                'USER': os.environ['DB_USER'],
+                'PASSWORD': os.environ['DB_PASSWORD'],
+                'HOST': os.environ['DB_HOST'],
+                'PORT': os.environ['DB_PORT'],
+            }
+        }
     CSRF_TRUSTED_ORIGINS = _environment_list('DJANGO_CSRF_TRUSTED_ORIGINS')
     SECURE_SSL_REDIRECT = _environment_bool('DJANGO_SECURE_SSL_REDIRECT', True)
     SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_SECURE_HSTS_SECONDS', '0'))
